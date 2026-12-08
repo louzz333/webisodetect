@@ -1,0 +1,6 @@
+{"run_id": "S_irrecouvrable", "seq": 1, "tx": "T1", "op": "r", "item": "A", "version": null, "valeur": null, "nouvelle_valeur": null, "isolation": null, "sqlstate": null}
+{"run_id": "S_irrecouvrable", "seq": 2, "tx": "T1", "op": "w", "item": "A", "version": null, "valeur": null, "nouvelle_valeur": null, "isolation": null, "sqlstate": null}
+{"run_id": "S_irrecouvrable", "seq": 3, "tx": "T2", "op": "r", "item": "A", "version": null, "valeur": null, "nouvelle_valeur": null, "isolation": null, "sqlstate": null}
+{"run_id": "S_irrecouvrable", "seq": 4, "tx": "T2", "op": "w", "item": "B", "version": null, "valeur": null, "nouvelle_valeur": null, "isolation": null, "sqlstate": null}
+{"run_id": "S_irrecouvrable", "seq": 5, "tx": "T2", "op": "c", "item": null, "version": null, "valeur": null, "nouvelle_valeur": null, "isolation": null, "sqlstate": null}
+{"run_id": "S_irrecouvrable", "seq": 6, "tx": "T1", "op": "a", "item": null, "version": null, "valeur": null, "nouvelle_valeur": null, "isolation": null, "sqlstate": null}

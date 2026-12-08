@@ -1,0 +1,45 @@
+BEGIN
+DROP FUNCTION
+CREATE FUNCTION
+DROP FUNCTION
+CREATE FUNCTION
+DROP FUNCTION
+CREATE FUNCTION
+DROP FUNCTION
+CREATE FUNCTION
+DROP FUNCTION
+CREATE FUNCTION
+DROP FUNCTION
+CREATE FUNCTION
+DROP FUNCTION
+CREATE FUNCTION
+DROP FUNCTION
+CREATE FUNCTION
+DROP FUNCTION
+CREATE FUNCTION
+DROP FUNCTION
+CREATE FUNCTION
+DROP FUNCTION
+CREATE FUNCTION
+ ordonnancement  |          arcs          |        cycle         | serialisable |       ordre_en_serie        | recouvrable | sans_cascade | strict 
+-----------------+------------------------+----------------------+--------------+-----------------------------+-------------+--------------+--------
+ S0              | T1->T2                 |                      | t            | T1 ; T2                     | t           | f            | f
+ S0p             | T1->T2, T2->T1         | T1 -> T2 -> T1       | f            |                             | t           | f            | f
+ Sa              | T1->T2, T2->T1         | T1 -> T2 -> T1       | f            |                             | t           | t            | t
+ Sb              | T1->T2                 |                      | t            | T1 ; T2                     | t           | f            | f
+ Sc              | T1->T2, T2->T1         | T1 -> T2 -> T1       | f            |                             | t           | t            | t
+ S_cycle3        | T1->T2, T2->T3, T3->T1 | T1 -> T2 -> T3 -> T1 | f            |                             | t           | t            | t
+ S_ex1           | T1->T2, T2->T1         | T1 -> T2 -> T1       | f            |                             | t           | t            | f
+ S_ex2           | T1->T2, T3->T1         |                      | t            | T3 ; T1 ; T2                | t           | f            | f
+ S_irrecouvrable | T1->T2                 |                      | t            | T1 ; T2                     | f           | f            | f
+ S_lecteurs      | T1->T3, T2->T3         |                      | t            | T1 ; T2 ; T3 | T2 ; T1 ; T3 | t           | f            | f
+ S_strict1       | T1->T2, T2->T1         | T1 -> T2 -> T1       | f            |                             | t           | t            | f
+ S_strict2       | T1->T2, T2->T1         | T1 -> T2 -> T1       | f            |                             | t           | t            | t
+(12 rows)
+
+  op1  |  op2  | type_conflit |   arc    
+-------+-------+--------------+----------
+ w1(A) | r2(A) | W-R          | T1 -> T2
+(1 row)
+
+ROLLBACK

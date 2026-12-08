@@ -1,0 +1,8 @@
+{"run_id": "S0p", "seq": 1, "tx": "T1", "op": "r", "item": "X", "version": null, "valeur": null, "nouvelle_valeur": null, "isolation": null, "sqlstate": null}
+{"run_id": "S0p", "seq": 2, "tx": "T1", "op": "w", "item": "X", "version": null, "valeur": null, "nouvelle_valeur": null, "isolation": null, "sqlstate": null}
+{"run_id": "S0p", "seq": 3, "tx": "T2", "op": "r", "item": "X", "version": null, "valeur": null, "nouvelle_valeur": null, "isolation": null, "sqlstate": null}
+{"run_id": "S0p", "seq": 4, "tx": "T2", "op": "r", "item": "Y", "version": null, "valeur": null, "nouvelle_valeur": null, "isolation": null, "sqlstate": null}
+{"run_id": "S0p", "seq": 5, "tx": "T2", "op": "w", "item": "Y", "version": null, "valeur": null, "nouvelle_valeur": null, "isolation": null, "sqlstate": null}
+{"run_id": "S0p", "seq": 6, "tx": "T1", "op": "w", "item": "Y", "version": null, "valeur": null, "nouvelle_valeur": null, "isolation": null, "sqlstate": null}
+{"run_id": "S0p", "seq": 7, "tx": "T1", "op": "c", "item": null, "version": null, "valeur": null, "nouvelle_valeur": null, "isolation": null, "sqlstate": null}
+{"run_id": "S0p", "seq": 8, "tx": "T2", "op": "c", "item": null, "version": null, "valeur": null, "nouvelle_valeur": null, "isolation": null, "sqlstate": null}

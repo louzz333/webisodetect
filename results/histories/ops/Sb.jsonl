@@ -1,0 +1,6 @@
+{"run_id": "Sb", "seq": 1, "tx": "T1", "op": "r", "item": "A", "version": null, "valeur": null, "nouvelle_valeur": null, "isolation": null, "sqlstate": null}
+{"run_id": "Sb", "seq": 2, "tx": "T1", "op": "w", "item": "A", "version": null, "valeur": null, "nouvelle_valeur": null, "isolation": null, "sqlstate": null}
+{"run_id": "Sb", "seq": 3, "tx": "T2", "op": "r", "item": "A", "version": null, "valeur": null, "nouvelle_valeur": null, "isolation": null, "sqlstate": null}
+{"run_id": "Sb", "seq": 4, "tx": "T1", "op": "c", "item": null, "version": null, "valeur": null, "nouvelle_valeur": null, "isolation": null, "sqlstate": null}
+{"run_id": "Sb", "seq": 5, "tx": "T2", "op": "w", "item": "A", "version": null, "valeur": null, "nouvelle_valeur": null, "isolation": null, "sqlstate": null}
+{"run_id": "Sb", "seq": 6, "tx": "T2", "op": "c", "item": null, "version": null, "valeur": null, "nouvelle_valeur": null, "isolation": null, "sqlstate": null}

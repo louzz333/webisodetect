@@ -1,0 +1,22 @@
+# docker-compose.override.yml — Étude des logs (Membre 3, WebIsoDetect)
+# Active la journalisation de toutes les requêtes SANS modifier le dossier du professeur.
+#
+# Lancement (depuis le dossier parent de tp-concurrence/ et webisodetect/) :
+#   docker compose -f tp-concurrence/docker-compose.yml -f webisodetect/docker-compose.override.yml up -d
+# Lecture des logs :
+#   docker logs -f tp_conc_pg
+#
+# ATTENTION : vérifier dans tp-concurrence/docker-compose.yml
+#   1) le NOM du service (ici supposé "postgres") ;
+#   2) qu'il n'a pas déjà une ligne "command:" (sinon recopier ses options ici).
+#
+# log_line_prefix : %m horodatage ms, %p PID (= une session), %x xid (0 tant que la
+# transaction n'a rien écrit), %v identifiant virtuel de transaction.
+services:
+  postgres:
+    command:
+      - postgres
+      - -c
+      - log_statement=all
+      - -c
+      - "log_line_prefix=%m [%p] xid=%x vxid=%v "
