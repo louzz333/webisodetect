@@ -1,0 +1,8 @@
+{"run_id": "WS-RR-logs", "seq": 1, "t": 1796752186.7561128, "tx": "T1", "op": "r", "item": "gardes:Alami", "version": "xid:779", "valeur": true, "nouvelle_valeur": null, "isolation": "REPEATABLE READ", "sqlstate": null}
+{"run_id": "WS-RR-logs", "seq": 2, "t": 1796752186.756116, "tx": "T1", "op": "r", "item": "gardes:Bennani", "version": "xid:779", "valeur": true, "nouvelle_valeur": null, "isolation": "REPEATABLE READ", "sqlstate": null}
+{"run_id": "WS-RR-logs", "seq": 3, "t": 1796752186.756138, "tx": "T2", "op": "r", "item": "gardes:Alami", "version": "xid:779", "valeur": true, "nouvelle_valeur": null, "isolation": "REPEATABLE READ", "sqlstate": null}
+{"run_id": "WS-RR-logs", "seq": 4, "t": 1796752186.756139, "tx": "T2", "op": "r", "item": "gardes:Bennani", "version": "xid:779", "valeur": true, "nouvelle_valeur": null, "isolation": "REPEATABLE READ", "sqlstate": null}
+{"run_id": "WS-RR-logs", "seq": 5, "t": 1796752186.756779, "tx": "T1", "op": "w", "item": "gardes:Alami", "version": "xid:780", "valeur": null, "nouvelle_valeur": false, "isolation": "REPEATABLE READ", "sqlstate": null}
+{"run_id": "WS-RR-logs", "seq": 6, "t": 1796752186.75681, "tx": "T2", "op": "w", "item": "gardes:Bennani", "version": "xid:781", "valeur": null, "nouvelle_valeur": false, "isolation": "REPEATABLE READ", "sqlstate": null}
+{"run_id": "WS-RR-logs", "seq": 7, "t": 1796752186.757312, "tx": "T1", "op": "c", "item": null, "version": null, "valeur": null, "nouvelle_valeur": null, "isolation": "REPEATABLE READ", "sqlstate": null}
+{"run_id": "WS-RR-logs", "seq": 8, "t": 1796752186.757353, "tx": "T2", "op": "c", "item": null, "version": null, "valeur": null, "nouvelle_valeur": null, "isolation": "REPEATABLE READ", "sqlstate": null}

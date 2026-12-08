@@ -1,0 +1,8 @@
+{"run_id": "S_strict2", "seq": 1, "tx": "T1", "op": "r", "item": "X", "version": null, "valeur": null, "nouvelle_valeur": null, "isolation": null, "sqlstate": null}
+{"run_id": "S_strict2", "seq": 2, "tx": "T2", "op": "r", "item": "X", "version": null, "valeur": null, "nouvelle_valeur": null, "isolation": null, "sqlstate": null}
+{"run_id": "S_strict2", "seq": 3, "tx": "T1", "op": "w", "item": "X", "version": null, "valeur": null, "nouvelle_valeur": null, "isolation": null, "sqlstate": null}
+{"run_id": "S_strict2", "seq": 4, "tx": "T1", "op": "c", "item": null, "version": null, "valeur": null, "nouvelle_valeur": null, "isolation": null, "sqlstate": null}
+{"run_id": "S_strict2", "seq": 5, "tx": "T2", "op": "w", "item": "X", "version": null, "valeur": null, "nouvelle_valeur": null, "isolation": null, "sqlstate": null}
+{"run_id": "S_strict2", "seq": 6, "tx": "T2", "op": "r", "item": "X", "version": null, "valeur": null, "nouvelle_valeur": null, "isolation": null, "sqlstate": null}
+{"run_id": "S_strict2", "seq": 7, "tx": "T2", "op": "w", "item": "X", "version": null, "valeur": null, "nouvelle_valeur": null, "isolation": null, "sqlstate": null}
+{"run_id": "S_strict2", "seq": 8, "tx": "T2", "op": "c", "item": null, "version": null, "valeur": null, "nouvelle_valeur": null, "isolation": null, "sqlstate": null}
