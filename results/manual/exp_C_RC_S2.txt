@@ -1,0 +1,35 @@
+S2-Bennani #
+S2-Bennani #
+S2-Bennani # BEGIN ISOLATION LEVEL READ COMMITTED;
+BEGIN
+S2-Bennani *# SELECT nom, de_garde, xmin
+FROM recherche.gardes
+ORDER BY nom;
+
+SELECT COUNT(*) AS nb_de_garde
+FROM recherche.gardes
+WHERE de_garde;
+   nom   | de_garde | xmin
+---------+----------+------
+ Alami   | t        |  851
+ Bennani | t        |  851
+(2 rows)
+
+ nb_de_garde
+-------------
+           2
+(1 row)
+
+S2-Bennani *# UPDATE recherche.gardes
+SET de_garde = FALSE
+WHERE nom = 'Bennani'
+RETURNING nom, de_garde, xmin;
+   nom   | de_garde | xmin
+---------+----------+------
+ Bennani | f        |  853
+(1 row)
+
+UPDATE 1
+S2-Bennani *# COMMIT;
+COMMIT
+S2-Bennani #

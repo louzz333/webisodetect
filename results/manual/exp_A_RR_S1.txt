@@ -1,0 +1,55 @@
+
+concurrence=# \set PROMPT1 'S1-Alami %x%# '
+S1-Alami # BEGIN ISOLATION LEVEL REPEATABLE READ;
+BEGIN
+S1-Alami *# SELECT nom, de_garde, xmin
+FROM recherche.gardes
+ORDER BY nom;
+
+SELECT COUNT(*) AS nb_de_garde
+FROM recherche.gardes
+WHERE de_garde;
+   nom   | de_garde | xmin
+---------+----------+------
+ Alami   | t        |  843
+ Bennani | t        |  843
+(2 rows)
+
+ nb_de_garde
+-------------
+           2
+(1 row)
+
+S1-Alami *# UPDATE recherche.gardes
+SET de_garde = FALSE
+WHERE nom = 'Alami'
+RETURNING nom, de_garde, xmin;
+  nom  | de_garde | xmin
+-------+----------+------
+ Alami | f        |  844
+(1 row)
+
+UPDATE 1
+S1-Alami *# COMMIT;
+COMMIT
+S1-Alami # SELECT nom, de_garde, xmin, xmax, ctid
+FROM recherche.gardes
+ORDER BY nom;
+   nom   | de_garde | xmin | xmax |  ctid
+---------+----------+------+------+--------
+ Alami   | f        |  844 |    0 | (0,19)
+ Bennani | f        |  845 |    0 | (0,20)
+(2 rows)
+
+S1-Alami # SELECT
+    COUNT(*) AS nb_medecins,
+    COUNT(*) FILTER (WHERE de_garde) AS nb_de_garde,
+    COUNT(*) FILTER (WHERE de_garde) >= 1
+        AS invariant_respecte
+FROM recherche.gardes;
+ nb_medecins | nb_de_garde | invariant_respecte
+-------------+-------------+--------------------
+           2 |           0 | f
+(1 row)
+
+S1-Alami #
