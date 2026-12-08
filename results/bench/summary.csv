@@ -1,0 +1,6 @@
+variant,isolation,warmup_pairs,measured_pairs,total_tx,total_attempts,committed,departed,refused,aborted_final,aborted_attempts,errors_40001,invariant_violations,active_wall_s,throughput_tx_s,latency_median_ms,latency_p95_ms
+baseline_rc,READ COMMITTED,10,60,120,120,120,120,0,0,0,0,60,3.6008,33.33,49.0,72.86
+baseline_rr,REPEATABLE READ,10,60,120,120,120,120,0,0,0,0,60,4.3221,27.76,54.2,113.24
+fix_for_update,READ COMMITTED,10,60,120,120,120,60,60,0,0,0,0,3.7556,31.95,49.1,85.84
+fix_constraint,READ COMMITTED,10,60,120,120,60,60,0,60,60,0,0,4.0222,29.83,54.52,93.18
+fix_serializable_retry,SERIALIZABLE,10,60,120,180,120,60,60,0,60,60,0,7.6335,15.72,82.0,183.14
