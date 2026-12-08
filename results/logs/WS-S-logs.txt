@@ -1,0 +1,22 @@
+2026-12-08 17:51:40.107 +00 [333] xid=0 vxid=3/62 LOG:  statement: UPDATE recherche.gardes SET de_garde = TRUE
+2026-12-08 17:51:40.115 +00 [334] xid=0 vxid=3/64 LOG:  statement: BEGIN ISOLATION LEVEL SERIALIZABLE
+2026-12-08 17:51:40.115 +00 [335] xid=0 vxid=4/4 LOG:  statement: BEGIN ISOLATION LEVEL SERIALIZABLE
+2026-12-08 17:51:40.116 +00 [335] xid=0 vxid=4/4 LOG:  execute <unnamed>: SELECT "nom", xmin::text, "de_garde" FROM "recherche"."gardes" WHERE de_garde = $1 ORDER BY "nom"
+2026-12-08 17:51:40.116 +00 [335] xid=0 vxid=4/4 DETAIL:  parameters: $1 = 't'
+2026-12-08 17:51:40.116 +00 [334] xid=0 vxid=3/64 LOG:  execute <unnamed>: SELECT "nom", xmin::text, "de_garde" FROM "recherche"."gardes" WHERE de_garde = $1 ORDER BY "nom"
+2026-12-08 17:51:40.116 +00 [334] xid=0 vxid=3/64 DETAIL:  parameters: $1 = 't'
+2026-12-08 17:51:40.117 +00 [335] xid=0 vxid=4/4 LOG:  execute <unnamed>: UPDATE "recherche"."gardes" SET "de_garde" = $1 WHERE "nom" = $2 RETURNING xmin::text
+2026-12-08 17:51:40.117 +00 [335] xid=0 vxid=4/4 DETAIL:  parameters: $1 = 'f', $2 = 'Alami'
+2026-12-08 17:51:40.117 +00 [334] xid=0 vxid=3/64 LOG:  execute <unnamed>: UPDATE "recherche"."gardes" SET "de_garde" = $1 WHERE "nom" = $2 RETURNING xmin::text
+2026-12-08 17:51:40.117 +00 [334] xid=0 vxid=3/64 DETAIL:  parameters: $1 = 'f', $2 = 'Bennani'
+2026-12-08 17:51:40.118 +00 [335] xid=783 vxid=4/4 LOG:  statement: COMMIT
+2026-12-08 17:51:40.118 +00 [334] xid=784 vxid=3/64 LOG:  statement: COMMIT
+2026-12-08 17:51:40.118 +00 [335] xid=783 vxid=4/4 ERROR:  could not serialize access due to read/write dependencies among transactions
+2026-12-08 17:51:40.118 +00 [335] xid=783 vxid=4/4 DETAIL:  Reason code: Canceled on identification as a pivot, during commit attempt.
+2026-12-08 17:51:40.118 +00 [335] xid=783 vxid=4/4 HINT:  The transaction might succeed if retried.
+2026-12-08 17:51:40.118 +00 [335] xid=783 vxid=4/4 STATEMENT:  COMMIT
+2026-12-08 17:51:40.118 +00 [335] xid=0 vxid=4/5 LOG:  statement: ROLLBACK
+2026-12-08 17:51:40.118 +00 [335] xid=0 vxid=4/5 WARNING:  there is no transaction in progress
+2026-12-08 17:51:40.125 +00 [336] xid=0 vxid=3/66 LOG:  statement: BEGIN
+2026-12-08 17:51:40.125 +00 [336] xid=0 vxid=3/66 LOG:  statement: SELECT count(*) FROM recherche.gardes WHERE de_garde
+2026-12-08 17:51:40.126 +00 [336] xid=0 vxid=3/66 LOG:  statement: COMMIT

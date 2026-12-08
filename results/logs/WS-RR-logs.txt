@@ -1,0 +1,16 @@
+2026-12-08 17:49:46.735 +00 [140] xid=0 vxid=3/23 LOG:  statement: UPDATE recherche.gardes SET de_garde = TRUE
+2026-12-08 17:49:46.747 +00 [141] xid=0 vxid=3/25 LOG:  statement: BEGIN ISOLATION LEVEL REPEATABLE READ
+2026-12-08 17:49:46.747 +00 [142] xid=0 vxid=4/2 LOG:  statement: BEGIN ISOLATION LEVEL REPEATABLE READ
+2026-12-08 17:49:46.754 +00 [142] xid=0 vxid=4/2 LOG:  execute <unnamed>: SELECT "nom", xmin::text, "de_garde" FROM "recherche"."gardes" WHERE de_garde = $1 ORDER BY "nom"
+2026-12-08 17:49:46.754 +00 [142] xid=0 vxid=4/2 DETAIL:  parameters: $1 = 't'
+2026-12-08 17:49:46.754 +00 [141] xid=0 vxid=3/25 LOG:  execute <unnamed>: SELECT "nom", xmin::text, "de_garde" FROM "recherche"."gardes" WHERE de_garde = $1 ORDER BY "nom"
+2026-12-08 17:49:46.754 +00 [141] xid=0 vxid=3/25 DETAIL:  parameters: $1 = 't'
+2026-12-08 17:49:46.754 +00 [142] xid=0 vxid=4/2 LOG:  execute <unnamed>: UPDATE "recherche"."gardes" SET "de_garde" = $1 WHERE "nom" = $2 RETURNING xmin::text
+2026-12-08 17:49:46.754 +00 [142] xid=0 vxid=4/2 DETAIL:  parameters: $1 = 'f', $2 = 'Alami'
+2026-12-08 17:49:46.754 +00 [141] xid=0 vxid=3/25 LOG:  execute <unnamed>: UPDATE "recherche"."gardes" SET "de_garde" = $1 WHERE "nom" = $2 RETURNING xmin::text
+2026-12-08 17:49:46.754 +00 [141] xid=0 vxid=3/25 DETAIL:  parameters: $1 = 'f', $2 = 'Bennani'
+2026-12-08 17:49:46.755 +00 [141] xid=781 vxid=3/25 LOG:  statement: COMMIT
+2026-12-08 17:49:46.755 +00 [142] xid=780 vxid=4/2 LOG:  statement: COMMIT
+2026-12-08 17:49:46.760 +00 [143] xid=0 vxid=3/27 LOG:  statement: BEGIN
+2026-12-08 17:49:46.760 +00 [143] xid=0 vxid=3/27 LOG:  statement: SELECT count(*) FROM recherche.gardes WHERE de_garde
+2026-12-08 17:49:46.763 +00 [143] xid=0 vxid=3/27 LOG:  statement: COMMIT

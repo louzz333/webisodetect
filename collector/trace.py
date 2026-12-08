@@ -161,8 +161,12 @@ class TracedTx:
         try:
             self.conn.execute("COMMIT")
         except psycopg.Error as e:
-            # en SERIALIZABLE, l'échec peut arriver au COMMIT (40001)
-            self.abort(e.sqlstate)
+            # En SERIALIZABLE, l'échec peut arriver au COMMIT (40001). La
+            # transaction est alors déjà terminée côté serveur : on note
+            # l'abort sans envoyer de ROLLBACK (qui produirait un WARNING
+            # "there is no transaction in progress" dans les logs).
+            self._rec("a", sqlstate=e.sqlstate)
+            self.termine = True
             raise
         self._rec("c")
         self.termine = True
