@@ -63,6 +63,7 @@ def main() -> None:
     parser.add_argument("--warmup", type=int, default=10)
     parser.add_argument("--pairs", type=int, default=60)
     parser.add_argument("--think-ms", type=float, default=0.0)
+    parser.add_argument("--m1-repetitions", type=int, default=None)
     args = parser.parse_args()
 
     py = sys.executable
@@ -86,23 +87,39 @@ def main() -> None:
             [py, "-m", "collector.demo_write_skew", "--dsn", args.dsn, "--isolation", "SERIALIZABLE"],
         )
 
-    # 4. Tests unitaires et analyseur M4 (si présents)
+    # 4. Analyse M4 (mode B sur historiques M3) et tests unitaires pytest
+    if (ROOT / "analyzer" / "report.py").exists() and (ROOT / "adapters" / "history.py").exists():
+        run_step(
+            "4a. Analyse mode B sur historiques réels (M3 -> M4)",
+            [
+                py,
+                "-c",
+                (
+                    "from adapters.history import charger; "
+                    "from analyzer.graph import from_rows; "
+                    "from analyzer.report import analyze, format_report; "
+                    "[print(f'--- {p} ---\\n' + format_report(analyze(from_rows(charger(p)[0]), mode='B'))) "
+                    "for p in ('results/histories/WS-RR-demo.jsonl', 'results/histories/WS-S-demo.jsonl')]"
+                ),
+            ],
+        )
+
     test_files = list((ROOT / "tests").glob("test_*.py"))
     if test_files:
-        run_step("4. Suite de tests pytest (M4)", [py, "-m", "pytest", "-v"])
+        run_step("4b. Suite de tests pytest (M4)", [py, "-m", "pytest", "-v"])
     else:
         print("\n=== 4. Suite de tests pytest ===")
         print("Aucun test_* trouvé dans tests/ pour le moment (en attente de M4).")
 
     # 5. Expériences M1 (si présentes)
     if (ROOT / "experiments" / "run_scenario.py").exists():
-        run_step(
-            "5. Scénarios concurrents M1",
-            [py, "-m", "experiments.run_scenario"],
-        )
+        m1_cmd = [py, "-m", "experiments.run_scenario", "--dsn", args.dsn]
+        if args.m1_repetitions is not None:
+            m1_cmd.extend(["--repetitions", str(args.m1_repetitions)])
+        run_step("5. Scénarios concurrents M1", m1_cmd)
 
     # 6. Vérification des 3 corrections + benchmark Q3 (M5)
-    run_step("6a. Vérification des 3 corrections (M5)", [py, "-m", "experiments.fixes"])
+    run_step("6a. Vérification des 3 corrections (M5)", [py, "-m", "experiments.fixes", "--dsn", args.dsn])
     run_step(
         "6b. Benchmark comparatif Q3 (M5)",
         [

@@ -320,4 +320,9 @@ def smoke_test_all(dsn: str = DEFAULT_DSN) -> None:
 
 
 if __name__ == "__main__":
-    smoke_test_all()
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Smoke test des 5 variantes WebIsoDetect")
+    parser.add_argument("--dsn", default=DEFAULT_DSN)
+    args = parser.parse_args()
+    smoke_test_all(dsn=args.dsn)
