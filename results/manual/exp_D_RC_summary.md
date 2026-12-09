@@ -212,8 +212,8 @@ Les résultats correspondent à une exécution manuelle. Le graphe est déduit d
 
 ## 15. Documentation technique
 
-- PostgreSQL 16 : Transaction Isolation  
+- PostgreSQL 16 : Transaction Isolation
   https://www.postgresql.org/docs/16/transaction-iso.html
 
-- PostgreSQL 16 : System Columns  
+- PostgreSQL 16 : System Columns
   https://www.postgresql.org/docs/16/ddl-system-columns.html

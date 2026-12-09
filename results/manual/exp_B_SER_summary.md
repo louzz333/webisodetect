@@ -191,11 +191,11 @@ Les sorties des deux sessions constituent des preuves expérimentales manuelles.
 
 ## 14. Documentation technique
 
-- PostgreSQL 16 : Transaction Isolation  
+- PostgreSQL 16 : Transaction Isolation
   https://www.postgresql.org/docs/16/transaction-iso.html
 
-- PostgreSQL 16 : System Columns  
+- PostgreSQL 16 : System Columns
   https://www.postgresql.org/docs/16/ddl-system-columns.html
 
-- PostgreSQL 16 : System Information Functions  
+- PostgreSQL 16 : System Information Functions
   https://www.postgresql.org/docs/16/functions-info.html
