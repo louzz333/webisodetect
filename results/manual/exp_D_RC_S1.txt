@@ -1,0 +1,40 @@
+S1-Alami #
+S1-Alami # BEGIN ISOLATION LEVEL READ COMMITTED;
+BEGIN
+S1-Alami *# SELECT nom, de_garde, xmin, xmax, ctid
+FROM recherche.gardes
+WHERE nom = 'Alami';
+  nom  | de_garde | xmin | xmax |  ctid
+-------+----------+------+------+--------
+ Alami | t        |  856 |    0 | (0,32)
+(1 row)
+
+S1-Alami *# SELECT nom, de_garde, xmin, xmax, ctid
+FROM recherche.gardes
+WHERE nom = 'Alami';
+  nom  | de_garde | xmin | xmax |  ctid
+-------+----------+------+------+--------
+ Alami | f        |  858 |    0 | (0,35)
+(1 row)
+
+S1-Alami *# COMMIT;
+COMMIT
+S1-Alami # SELECT nom, de_garde, xmin, xmax, ctid
+FROM recherche.gardes
+ORDER BY nom;
+
+SELECT COUNT(*) FILTER (WHERE de_garde) AS nb_de_garde,
+       COUNT(*) FILTER (WHERE de_garde) >= 1 AS invariant_respecte
+FROM recherche.gardes;
+   nom   | de_garde | xmin | xmax |  ctid
+---------+----------+------+------+--------
+ Alami   | f        |  858 |    0 | (0,35)
+ Bennani | t        |  856 |    0 | (0,33)
+(2 rows)
+
+ nb_de_garde | invariant_respecte
+-------------+--------------------
+           1 | t
+(1 row)
+
+S1-Alami
