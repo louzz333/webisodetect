@@ -1,0 +1,5 @@
+scenario,isolation,nb_essais,nb_transactions,nb_commits,nb_aborts,nb_40001,aborts_t1,aborts_t2,taux_commit_pct,taux_abandon_pct,taux_essais_avec_abandon_pct,nb_violations,taux_violation_pct,moyenne_gardes,nb_evenements,lectures_non_repetables
+A,REPEATABLE READ,20,40,40,0,0,0,0,100.0,0.0,0.0,20,100.0,0.0,160,
+B,SERIALIZABLE,20,40,20,20,20,12,8,50.0,50.0,100.0,0,0.0,1.0,160,
+C,READ COMMITTED,20,40,40,0,0,0,0,100.0,0.0,0.0,20,100.0,0.0,160,
+D,READ COMMITTED,1,2,2,0,0,0,0,100.0,0.0,0.0,0,0.0,1.0,5,1
