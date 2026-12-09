@@ -1,0 +1,8 @@
+{"run_id": "WS-HTTP-RR-01", "seq": 1, "t": 1796834049.3191552, "tx": "T1", "op": "r", "item": "gardes:Alami", "version": "xid:806", "valeur": true, "nouvelle_valeur": null, "isolation": "REPEATABLE READ", "sqlstate": null}
+{"run_id": "WS-HTTP-RR-01", "seq": 2, "t": 1796834049.3191552, "tx": "T1", "op": "r", "item": "gardes:Bennani", "version": "xid:806", "valeur": true, "nouvelle_valeur": null, "isolation": "REPEATABLE READ", "sqlstate": null}
+{"run_id": "WS-HTTP-RR-01", "seq": 3, "t": 1796834049.3277738, "tx": "T2", "op": "r", "item": "gardes:Alami", "version": "xid:806", "valeur": true, "nouvelle_valeur": null, "isolation": "REPEATABLE READ", "sqlstate": null}
+{"run_id": "WS-HTTP-RR-01", "seq": 4, "t": 1796834049.3277738, "tx": "T2", "op": "r", "item": "gardes:Bennani", "version": "xid:806", "valeur": true, "nouvelle_valeur": null, "isolation": "REPEATABLE READ", "sqlstate": null}
+{"run_id": "WS-HTTP-RR-01", "seq": 5, "t": 1796834049.8224385, "tx": "T1", "op": "w", "item": "gardes:Alami", "version": "xid:807", "valeur": null, "nouvelle_valeur": false, "isolation": "REPEATABLE READ", "sqlstate": null}
+{"run_id": "WS-HTTP-RR-01", "seq": 6, "t": 1796834049.828714, "tx": "T1", "op": "c", "item": null, "version": null, "valeur": null, "nouvelle_valeur": null, "isolation": "REPEATABLE READ", "sqlstate": null}
+{"run_id": "WS-HTTP-RR-01", "seq": 7, "t": 1796834049.830081, "tx": "T2", "op": "w", "item": "gardes:Bennani", "version": "xid:808", "valeur": null, "nouvelle_valeur": false, "isolation": "REPEATABLE READ", "sqlstate": null}
+{"run_id": "WS-HTTP-RR-01", "seq": 8, "t": 1796834049.8341877, "tx": "T2", "op": "c", "item": null, "version": null, "valeur": null, "nouvelle_valeur": null, "isolation": "REPEATABLE READ", "sqlstate": null}
