@@ -5,37 +5,82 @@
 -- Objectif : restaurer l'etat initial avant chaque experience.
 -- ============================================================
 
--- Ce script doit etre execute lorsque toutes les transactions
--- de l'experience precedente sont terminees.
+-- PREREQUIS :
+-- La table recherche.gardes doit deja exister.
+--
+-- Toutes les transactions de l'experience precedente
+-- doivent etre terminees avant la reinitialisation.
 
--- Commencer une transaction pour rendre le reset atomique.
+-- Ouvrir une transaction explicite.
+--
+-- DELETE et INSERT doivent appartenir a la meme transaction
+-- pour garantir l'atomicite de la reinitialisation.
 BEGIN;
 
--- Supprimer uniquement les donnees experimentales
--- de notre table gardes, sans modifier sa structure.
+-- Supprimer toutes les lignes de notre table experimentale.
+--
+-- L'absence de clause WHERE est volontaire.
+-- Nous souhaitons restaurer exactement notre jeu de donnees.
+--
+-- DELETE conserve la structure de la table, ses contraintes
+-- et ses index.
 DELETE FROM recherche.gardes;
 
--- Restaurer exactement les deux medecins de notre scenario.
--- Les deux medecins doivent initialement etre de garde.
+-- Recreer les deux medecins avec leur etat initial.
+--
+-- Les deux medecins sont de garde avant chaque experience.
+-- PostgreSQL cree de nouvelles versions de lignes,
+-- identifiables notamment grace a la colonne systeme xmin.
 INSERT INTO recherche.gardes (nom, de_garde)
 VALUES
     ('Alami', TRUE),
     ('Bennani', TRUE);
 
--- Valider la reinitialisation.
+-- Valider ensemble la suppression et les insertions.
+--
+-- Les nouvelles donnees deviennent visibles pour les
+-- transactions dont l'instantane permet de les observer.
 COMMIT;
 
--- Afficher l'etat obtenu apres le reset.
+-- Afficher les lignes obtenues apres la reinitialisation.
+--
+-- ORDER BY nom garantit un ordre d'affichage stable.
 SELECT nom, de_garde
 FROM recherche.gardes
 ORDER BY nom;
 
--- Verifier le nombre de medecins et notre invariant metier.
+-- Calculer les indicateurs permettant de verifier
+-- les conditions initiales du protocole.
 SELECT
+
+    -- Nombre total de medecins presents dans la table.
     COUNT(*) AS nb_medecins,
+
+    -- FILTER limite le comptage aux medecins de garde.
+    -- Seules les lignes satisfaisant WHERE de_garde
+    -- sont prises en compte dans ce compteur.
     COUNT(*) FILTER (WHERE de_garde) AS nb_de_garde,
+
+    -- Evaluer l'invariant metier.
+    -- Le resultat est un booleen : TRUE ou FALSE.
     COUNT(*) FILTER (WHERE de_garde) >= 1 AS invariant_respecte
+
 FROM recherche.gardes;
 
---Pourquoi placer DELETE et INSERT dans une même transaction?
---Le regroupement des opérations garantit l'atomicité de la réinitialisation.
+-- ============================================================
+-- RESULTAT ATTENDU
+-- ============================================================
+--
+-- nom      | de_garde
+-- ---------+---------
+-- Alami    | t
+-- Bennani  | t
+--
+-- nb_medecins | nb_de_garde | invariant_respecte
+-- ------------+-------------+-------------------
+--      2      |      2      |         t
+--
+-- Les SELECT finaux permettent de controler le reset.
+-- Ils n'imposent pas automatiquement ces valeurs :
+-- ils affichent les resultats pour verification.
+-- ============================================================
