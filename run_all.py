@@ -17,6 +17,7 @@ Usage :
 from __future__ import annotations
 
 import argparse
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -28,10 +29,10 @@ from experiments.fixes import DEFAULT_DSN, ensure_gardes_schema
 ROOT = Path(__file__).resolve().parent
 
 
-def run_step(title: str, cmd: list[str]) -> None:
+def run_step(title: str, cmd: list[str], env: dict[str, str] | None = None) -> None:
     print(f"\n=== {title} ===")
     print("> " + " ".join(cmd))
-    subprocess.run(cmd, cwd=ROOT, check=True)
+    subprocess.run(cmd, cwd=ROOT, env=env, check=True)
 
 
 def check_database(dsn: str) -> None:
@@ -64,9 +65,11 @@ def main() -> None:
     parser.add_argument("--pairs", type=int, default=60)
     parser.add_argument("--think-ms", type=float, default=0.0)
     parser.add_argument("--m1-repetitions", type=int, default=None)
+    parser.add_argument("--skip-http", action="store_true")
     args = parser.parse_args()
 
     py = sys.executable
+    step_env = {**os.environ, "WEBISODETECT_DSN": args.dsn}
     check_database(args.dsn)
 
     # 2. Export mode A (table ops)
@@ -116,7 +119,24 @@ def main() -> None:
         m1_cmd = [py, "-m", "experiments.run_scenario", "--dsn", args.dsn]
         if args.m1_repetitions is not None:
             m1_cmd.extend(["--repetitions", str(args.m1_repetitions)])
-        run_step("5. Scénarios concurrents M1", m1_cmd)
+        run_step("5. Scénarios concurrents M1", m1_cmd, env=step_env)
+
+    # 5b. Prototype HTTP FastAPI M2 (si présent)
+    if not args.skip_http and (ROOT / "experiments" / "test_http.py").exists():
+        run_step(
+            "5b. Prototype HTTP FastAPI M2 (endpoint corrigé)",
+            [
+                py,
+                "-m",
+                "experiments.test_http",
+                "--corrige",
+                "--repetitions",
+                "1",
+                "--run-id",
+                "WS-HTTP-CORR-01",
+            ],
+            env=step_env,
+        )
 
     # 6. Vérification des 3 corrections + benchmark Q3 (M5)
     run_step("6a. Vérification des 3 corrections (M5)", [py, "-m", "experiments.fixes", "--dsn", args.dsn])

@@ -25,7 +25,7 @@
 
 ## 4. Reproduction expérimentale et prototype applicatif (Q2 — M1, M2)
 - Expériences manuelles et automatisées A (RR), B (SERIALIZABLE), C (RC), D (lecture non répétable).
-- Prototype FastAPI (`/medecins/{nom}/quitter`) : reproduction HTTP du Write Skew et endpoint corrigé.
+- Prototype FastAPI (`/medecins/{nom}/quitter` et `/medecins/{nom}/quitter_corrige`) : reproduction HTTP du Write Skew (prototype contrôlé avec `think_time_ms = 500 ms`, `docs/m2_notes.md`) et endpoint corrigé (`SERIALIZABLE` + réessai `40001`).
 
 ## 5. Corrections et évaluation de performance (Q3 — M5)
 - Présentation des 3 corrections (`experiments/fixes.py`, `sql/01_compteur.sql`) :

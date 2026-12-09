@@ -7,22 +7,33 @@ Reproduction d'anomalies d'isolation sur PostgreSQL 16 (Write Skew, Non-Repeatab
 ```text
 webisodetect/
 ├── sql/
-│   ├── analyseur_atelier2.sql   # Référence SQL Atelier 2 (M3)
-│   └── 01_compteur.sql          # Correction (2) : table compteur + CHECK (nb_de_garde >= 1) (M5)
+│   ├── 00_recherche.sql         # Initialisation schéma recherche et table gardes (M1)
+│   ├── reset_recherche.sql      # Remise à zéro atomique de recherche.gardes (M1)
+│   ├── 01_compteur.sql          # Correction (2) : table compteur + CHECK (nb_de_garde >= 1) (M5)
+│   └── analyseur_atelier2.sql   # Référence SQL Atelier 2 (M3)
 ├── collector/
 │   ├── trace.py                 # Collecteur d'historiques JSONL avec xmin (M3)
 │   └── demo_write_skew.py       # Démo Write Skew RR / SERIALIZABLE (M3)
 ├── adapters/
 │   ├── ops_table.py             # Export mode A des 12 ordonnancements de la table ops (M3)
 │   └── history.py               # Normalisation xid -> transaction pour l'analyseur (M3)
-├── analyzer/                    # Graphe de précédence, cycles, classification, rapport (M4)
-├── app/                         # Prototype FastAPI /medecins/{nom}/quitter (M2)
+├── analyzer/
+│   ├── graph.py                 # Graphe de dépendances WW/WR/RW modes A et B (M4)
+│   ├── cycles.py                # Détection de cycles NetworkX (M4)
+│   ├── classify.py              # Classification par forme du cycle uniquement (M4)
+│   └── report.py                # Rapport texte et visualisation graphe (M4)
+├── app/
+│   └── main.py                  # Prototype FastAPI /medecins/{nom}/quitter & quitter_corrige (M2)
 ├── experiments/
+│   ├── run_scenario.py          # Runner des scénarios A, B, C, D (M1)
+│   ├── validate_campaign.py     # Validation des campagnes M1 (M1)
+│   ├── analyze_campaign.py      # Synthèse statistique et graphiques M1 (M1)
+│   ├── test_http.py             # Test HTTP concurrent avec barrière (M2)
 │   ├── fixes.py                 # Variantes de base + 3 corrections du Write Skew (M5)
 │   └── bench.py                 # Benchmark comparatif Q3 : CSV et graphiques PNG (M5)
-├── tests/                       # Tests pytest sur les 12 ordonnancements + mode B (M4)
-├── docs/                        # Format commun, étude des logs, notes de lecture, plan du rapport
-├── results/                     # Historiques JSONL, logs bruts, résultats du benchmark (CSV/PNG)
+├── tests/                       # 44 tests pytest (M1 + M4)
+├── docs/                        # Format commun, étude logs, notes M1/M2/M5, plan du rapport
+├── results/                     # Historiques JSONL, logs, campagnes M1, benchmark Q3
 ├── docker-compose.override.yml  # Activation optionnelle de log_statement=all
 ├── requirements.txt
 └── run_all.py                   # Relance complète de bout en bout (M5)
@@ -61,22 +72,29 @@ python run_all.py
 
 Le script `run_all.py` :
 - vérifie PostgreSQL 16 et la table `ops` (`12` ordonnancements / `93` opérations),
-- initialise `recherche.gardes` (via `sql/00_recherche.sql` si présent, sinon schéma par défaut),
+- initialise/réinitialise `recherche.gardes` (`sql/00_recherche.sql`, `sql/reset_recherche.sql`),
 - exporte les 12 ordonnancements en mode A (`results/histories/ops/`),
-- produit les historiques réels RR et SERIALIZABLE (`results/histories/`),
-- lance `pytest` si `tests/test_*.py` est présent,
-- exécute les tests de fumée des 3 corrections puis `python -m experiments.bench` (`results/bench/summary.csv`, `raw_runs.csv`, `latency_throughput.png`, `outcomes.png`).
+- produit les historiques réels RR et SERIALIZABLE (`collector.demo_write_skew`),
+- exécute l'analyse mode B (`M3 -> M4`) et les 44 tests `pytest` (`M1 + M4`),
+- lance la campagne concurrente `experiments.run_scenario` (M1),
+- teste l'endpoint HTTP corrigé `POST /medecins/{nom}/quitter_corrige` (`experiments.test_http`, M2),
+- vérifie les 3 corrections (`experiments.fixes`) puis lance `experiments.bench` (`results/bench/summary.csv`, `raw_runs.csv`, `latency_throughput.png`, `outcomes.png`).
 
 ## Commandes individuelles utiles
 
 ```powershell
-# Vérifier les 5 variantes (2 baselines + 3 corrections)
+# Tests unitaires et d'intégration (M1 + M4)
+python -m pytest -v
+
+# Campagne M1 (scénarios A, B, C, D)
+python -m experiments.run_scenario
+
+# Prototype HTTP FastAPI (M2 — démarre uvicorn automatiquement si besoin)
+python -m experiments.test_http --isolation "REPEATABLE READ"
+python -m experiments.test_http --isolation SERIALIZABLE
+python -m experiments.test_http --corrige --repetitions 5
+
+# Vérifier les 3 corrections et lancer le benchmark Q3 (M5)
 python -m experiments.fixes
-
-# Lancer uniquement le benchmark Q3 (10 paires d'échauffement, 60 paires mesurées)
 python -m experiments.bench --warmup 10 --pairs 60
-
-# Générer un historique avec le collecteur (M3)
-python -m collector.demo_write_skew --isolation "REPEATABLE READ"
-python -m collector.demo_write_skew --isolation SERIALIZABLE
 ```
