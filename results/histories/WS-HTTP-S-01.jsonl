@@ -1,0 +1,7 @@
+{"run_id": "WS-HTTP-S-01", "seq": 1, "t": 1796834053.1637435, "tx": "T2", "op": "r", "item": "gardes:Alami", "version": "xid:809", "valeur": true, "nouvelle_valeur": null, "isolation": "SERIALIZABLE", "sqlstate": null}
+{"run_id": "WS-HTTP-S-01", "seq": 2, "t": 1796834053.1637435, "tx": "T2", "op": "r", "item": "gardes:Bennani", "version": "xid:809", "valeur": true, "nouvelle_valeur": null, "isolation": "SERIALIZABLE", "sqlstate": null}
+{"run_id": "WS-HTTP-S-01", "seq": 3, "t": 1796834053.1814718, "tx": "T1", "op": "r", "item": "gardes:Alami", "version": "xid:809", "valeur": true, "nouvelle_valeur": null, "isolation": "SERIALIZABLE", "sqlstate": null}
+{"run_id": "WS-HTTP-S-01", "seq": 4, "t": 1796834053.1814718, "tx": "T1", "op": "r", "item": "gardes:Bennani", "version": "xid:809", "valeur": true, "nouvelle_valeur": null, "isolation": "SERIALIZABLE", "sqlstate": null}
+{"run_id": "WS-HTTP-S-01", "seq": 5, "t": 1796834053.6674235, "tx": "T2", "op": "w", "item": "gardes:Bennani", "version": "xid:810", "valeur": null, "nouvelle_valeur": false, "isolation": "SERIALIZABLE", "sqlstate": null}
+{"run_id": "WS-HTTP-S-01", "seq": 6, "t": 1796834053.6851041, "tx": "T1", "op": "a", "item": null, "version": null, "valeur": null, "nouvelle_valeur": null, "isolation": "SERIALIZABLE", "sqlstate": "40001"}
+{"run_id": "WS-HTTP-S-01", "seq": 7, "t": 1796834053.6975732, "tx": "T2", "op": "c", "item": null, "version": null, "valeur": null, "nouvelle_valeur": null, "isolation": "SERIALIZABLE", "sqlstate": null}
